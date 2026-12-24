@@ -129,6 +129,7 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outlin
 .row.cant{border-color:var(--line);background:rgba(255,255,255,.06);box-shadow:none;cursor:default}
 .row.cant .ico,.row.cant .nm{opacity:.5}
 .row.mystery .nm,.row.mystery .ds{filter:blur(4px)}
+.row.far{padding:5px 11px;opacity:.75}.row.far .ico{height:34px;font-size:18px;border-radius:11px}.row.far .ds{display:none}
 .ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:26px;
   background:linear-gradient(140deg,#ff3d9a,#ff9d2e);border:1px solid rgba(255,255,255,.5)}
 .nm{font-weight:700;font-size:16px;line-height:1.15;overflow-wrap:anywhere}
@@ -432,7 +433,7 @@ body::before{content:"";position:fixed;z-index:-1;left:50%;bottom:0;transform:tr
       <button class="tab" role="tab" data-tab="stats" aria-selected="false">Stats</button>
     </div>
     <div class="pane on" id="pane-makers">
-      <div class="amt"><span>Buy</span>
+      <div class="amt"><span id="found">Buy</span>
         <button class="chip" data-amt="1" aria-pressed="true">1</button>
         <button class="chip" data-amt="10" aria-pressed="false">10</button>
         <button class="chip" data-amt="100" aria-pressed="false">100</button>
@@ -1003,18 +1004,19 @@ function buyMaker(m){
 function makerVisible(m){ return m.i===0||S.makers[m.i]>0||S.makers[m.i-1]>0||S.life>=m.cost*0.4; }
 function refreshMakers(){
   let hid=0;
+  $('found').textContent='Found '+Object.keys(S.seen).length+' / '+MAKERS.length;
   for(const r of makerRows){
     const m=r.m, vis=makerVisible(m);
-    if(!vis&&++hid>2){ r.b.hidden=true; continue; }      // tease the next two as mystery rows, hide the rest
-    r.b.hidden=false; r.b.classList.toggle('mystery',!vis);
+    const far=!vis&&++hid>2;                             // every maker shows from the start: next two as teasers, the rest as slim secret rows
+    r.b.hidden=false; r.b.classList.toggle('mystery',!vis); r.b.classList.toggle('far',far);
     const n=buyCount(m), c=costFor(m,n), can=vis&&S.pops>=c;
     r.b.classList.toggle('cant',!can); r.b.setAttribute('aria-disabled',!can);
     r.ico.textContent=vis?m.icon:'❔';
     r.own.textContent=S.makers[m.i];
     const each=m.rate*D.mm[m.i]*D.global;
     const share=D.lpsBase>0?Math.round(each*S.makers[m.i]/D.lpsBase*100):0;
-    r.ds.textContent=vis?(m.desc+' Each makes '+fmt(each)+' per second.'+(S.makers[m.i]>0?' Yours make '+share+'% of your total.':'')):'Something incredible. Keep making lollipops to reveal it.';
-    r.cost.textContent=fmt(Math.ceil(c))+(n>1?' for '+n:'');
+    r.ds.textContent=vis?(m.desc+' Each makes '+fmt(each)+' per second.'+(S.makers[m.i]>0?' Yours make '+share+'% of your total.':'')):far?'':'Something incredible. Keep making lollipops to reveal it.';
+    r.cost.textContent=far?'???':fmt(Math.ceil(c))+(n>1?' for '+n:'');
   }
 }
 
