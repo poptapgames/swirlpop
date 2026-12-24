@@ -720,7 +720,7 @@ function toast(title,body){
 function modal(title,lines,buttons){
   const m=$('modal'); m.textContent='';
   m.append(el('h2',null,title));
-  for(const l of lines) m.append(el(l.big?'div':'p',l.big?'amtbig':null,l.big||l));
+  for(const l of lines){ const big=typeof l==='object'; m.append(el(big?'div':'p',big?'amtbig':null,big?l.big:l)); }   // strings have a built-in .big, so test the type
   const r=el('div','rowbtns');
   for(const b of buttons){ const x=el('button','big '+(b.cls||''),b.label); x.onclick=()=>{$('veil').classList.remove('on'); b.fn&&b.fn();}; r.append(x); }
   m.append(r); $('veil').classList.add('on'); r.firstChild.focus();
