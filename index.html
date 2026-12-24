@@ -345,6 +345,8 @@ textarea{background:#fff;border:2px solid #ffb3dc;color:var(--ink)}
 .iconbtn.ready{animation:giftpulse .8s ease-in-out infinite alternate}
 @keyframes giftpulse{to{transform:scale(1.08);box-shadow:0 3px 0 var(--hotd),0 0 18px #fff}}
 @media (prefers-reduced-motion:reduce){.iconbtn.ready{animation:none}}
+[hidden]{display:none!important}
+@media (max-width:820px){.app{grid-template-rows:auto minmax(400px,58%) minmax(0,1fr)}.count{padding:6px 14px}.count .n{font-size:30px}.lvl{margin-top:5px}.meter{padding:5px 12px 7px;margin-bottom:6px}.meter .lab.goal{margin-top:5px}.meter .bar{height:10px}}
 /* makers 6+ are special: magic, cosmic, legendary */
 .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.14em;padding:1px 8px;border-radius:999px;background:var(--d);color:#fff;margin-bottom:3px}
 body::before{content:"";position:fixed;z-index:-1;left:50%;bottom:0;transform:translateX(-50%);width:max(100vw,142vh);aspect-ratio:1671/941;
@@ -1000,10 +1002,10 @@ function buyMaker(m){
 }
 function makerVisible(m){ return m.i===0||S.makers[m.i]>0||S.makers[m.i-1]>0||S.life>=m.cost*0.4; }
 function refreshMakers(){
-  let hidNext=false;
+  let hid=0;
   for(const r of makerRows){
     const m=r.m, vis=makerVisible(m);
-    if(!vis){ if(hidNext){ r.b.hidden=true; continue; } hidNext=true; }
+    if(!vis&&++hid>2){ r.b.hidden=true; continue; }      // tease the next two as mystery rows, hide the rest
     r.b.hidden=false; r.b.classList.toggle('mystery',!vis);
     const n=buyCount(m), c=costFor(m,n), can=vis&&S.pops>=c;
     r.b.classList.toggle('cant',!can); r.b.setAttribute('aria-disabled',!can);
