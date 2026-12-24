@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Swirlpop</title>
+<title>Swirlpop: free lollipop clicker game | Pop Tap Games</title>
 <meta name="claude:search" content="Swirlpop is an idle clicker game about making lollipops. Tap the giant swirl lollipop, buy makers that produce lollipops on their own, unlock flavor upgrades, catch rainbow gumdrops for bonuses, earn awards, and melt down your empire for permanent golden stick bonuses. Set over a rainbow candy kingdom landscape, with themed makers from tiki huts and pharaoh treasure to galaxies, relic upgrades, tap and critical upgrades, combos, levels, critical taps, banners and confetti for every win. Also called an incremental game, tapper, or idle tycoon.">
-<meta name="description" content="Tap the giant lollipop and build a candy empire. A free idle clicker game that works offline.">
+<meta name="description" content="Tap the giant lollipop and build a candy empire. A free idle clicker game with no download, no sign-up and no ads. Works offline.">
+<link rel="canonical" href="https://poptapgames.com/swirlpop/">
 <meta name="theme-color" content="#ff2d92">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,12 +14,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta property="og:title" content="Swirlpop">
+<meta property="og:title" content="Swirlpop: free lollipop clicker game">
+<meta property="og:site_name" content="Pop Tap Games">
 <meta property="og:description" content="Tap the giant lollipop and build a candy empire. Free, and works offline.">
-<meta property="og:image" content="https://poptapgames.github.io/swirlpop/share.jpg">
-<meta property="og:url" content="https://poptapgames.github.io/swirlpop/">
+<meta property="og:image" content="https://poptapgames.com/swirlpop/share.jpg">
+<meta property="og:url" content="https://poptapgames.com/swirlpop/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Swirlpop", "description": "Swirlpop is a free idle clicker game. Tap the giant lollipop to make lollipops, buy makers that produce on their own, and melt down your empire for permanent Golden Stick bonuses.", "url": "https://poptapgames.com/swirlpop/", "image": "https://poptapgames.com/swirlpop/share.jpg", "genre": ["Idle game", "Clicker game", "Incremental game"], "gamePlatform": ["Web browser", "Android", "iOS", "Windows", "macOS", "ChromeOS"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Pop Tap Games", "url": "https://poptapgames.com/"}, "publisher": {"@type": "Organization", "name": "Pop Tap Games", "url": "https://poptapgames.com/"}}</script>
 <style>
 @font-face{font-family:"Fredoka";src:url(fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
 /* Layout idea: dark neon candy arcade. Glass panels over glowing color fields, the lollipop lit like a product shot
@@ -396,6 +399,7 @@ body::before{content:"";position:fixed;z-index:-1;left:50%;bottom:0;transform:tr
 </style>
 </head>
 <body>
+<noscript><div style="max-width:640px;margin:40px auto;padding:20px;font:18px/1.5 system-ui,sans-serif;color:#fff"><h1>Swirlpop: free lollipop clicker game</h1><p>Swirlpop is a free idle clicker game. Tap the giant lollipop to make lollipops, buy makers that produce on their own, and melt down your empire for permanent Golden Stick bonuses.</p><p>Swirlpop needs JavaScript to run. Turn it on in your browser and reload this page.</p><p><a style="color:#ffe14d" href="https://poptapgames.com/games/swirlpop/">About Swirlpop</a> · <a style="color:#ffe14d" href="https://poptapgames.com/guides/swirlpop-tips-and-strategy/">Swirlpop tips</a> · <a style="color:#ffe14d" href="https://poptapgames.com/stackpop/">Stackpop</a> · <a style="color:#ffe14d" href="https://poptapgames.com/gempop/">Gempop</a> · <a style="color:#ffe14d" href="https://poptapgames.com/">Pop Tap Games</a></p></div></noscript>
 <div class="app">
   <header class="top">
     <div class="logo">Swirl<b>pop</b></div>
@@ -1244,7 +1248,7 @@ $('giftBtn').addEventListener('click',openInvite);
 /* More games: links to the other Pop Tap Games */
 const goGame=u=>{ try{ window.open(u,'_blank','noopener'); }catch(e){ location.href=u; } };
 $('moreBtn').addEventListener('click',()=>modal('More games',['More free tap games from Pop Tap Games. Your Swirlpop save stays safe.'],
-  [{label:'💵 Stackpop',fn:()=>goGame('https://poptapgames.github.io/stackpop/')},{label:'💎 Gempop',fn:()=>goGame('https://poptapgames.github.io/gempop/')},{label:'Close',cls:'plain'}]));
+  [{label:'💵 Stackpop',fn:()=>goGame('https://poptapgames.com/stackpop/')},{label:'💎 Gempop',fn:()=>goGame('https://poptapgames.com/gempop/')},{label:'Close',cls:'plain'}]));
 function friendGift(isNew){                       // arriving through a friend's link
   try{ const ref=new URLSearchParams(location.search).get('ref');
     if(!ref||!isNew||!/^[a-z0-9]{4,12}$/i.test(ref)||ref===S.ref) return;

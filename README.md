@@ -2,7 +2,7 @@
 
 A free lollipop idle clicker game. Tap the giant lollipop, buy makers, unlock new worlds, and build a candy empire.
 
-**Play now: https://poptapgames.github.io/swirlpop/**
+**Play now: https://poptapgames.com/swirlpop/**
 
 - No download, no account
 - Works offline after the first visit
